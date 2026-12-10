@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" fill="none" role="img">
+<style>
+    .b1 { animation: drift1 18s ease-in-out infinite alternate; }
+    .b2 { animation: drift2 22s ease-in-out infinite alternate; }
+    .b3 { animation: drift3 26s ease-in-out infinite alternate; }
+    @keyframes drift1 { to { transform: translate(160px, 60px); } }
+    @keyframes drift2 { to { transform: translate(-140px, 80px); } }
+    @keyframes drift3 { to { transform: translate(120px, -70px); } }
+    .rot { opacity: 0; animation: rot 16s infinite; }
+    .r1 { animation-delay: 4s; } .r2 { animation-delay: 8s; } .r3 { animation-delay: 12s; }
+    @keyframes rot { 0% { opacity: 0; } 3%, 22% { opacity: 1; } 25%, 100% { opacity: 0; } }
+    .flow { animation: flow 1.6s linear infinite; }
+    .f1 { animation-delay: .4s; } .f2 { animation-delay: .8s; } .f3 { animation-delay: 1.2s; }
+    @keyframes flow { to { stroke-dashoffset: -40; } }
+    .dot { animation: blink 2s ease-in-out infinite; }
+    @keyframes blink { 50% { opacity: .25; } }
+    
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }</style>
+
+<defs>
+  <clipPath id="clip"><rect width="1200" height="380" rx="24"/></clipPath>
+  <filter id="blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="70"/></filter>
+  <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#1c1917" fill-opacity="0.13"/></pattern>
+  <radialGradient id="fade" cx="0.7" cy="0.5" r="0.7"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <mask id="m"><rect width="1200" height="380" fill="url(#fade)"/></mask>
+</defs>
+<g clip-path="url(#clip)">
+  <rect width="1200" height="380" fill="#fbfaf7"/>
+  <g filter="url(#blur)" opacity="0.38">
+    <circle class="b1" cx="760" cy="80" r="190" fill="#1d4ed8"/>
+    <circle class="b2" cx="1080" cy="300" r="170" fill="#6d28d9"/>
+    <circle class="b3" cx="420" cy="360" r="160" fill="#0f766e"/>
+  </g>
+  <rect width="1200" height="380" fill="url(#dots)" mask="url(#m)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="378.5" rx="23.5" stroke="#e7e5e4" stroke-width="1.5"/>
+</g>
+<text x="64" y="96" font-family="ui-monospace, 'Cascadia Code', SFMono-Regular, Consolas, Menlo, monospace" font-size="14" fill="#57534e">hello, world 👋 · pune, india</text>
+<text x="60" y="176" font-family="Georgia, 'Times New Roman', serif" font-size="74" fill="#1c1917" letter-spacing="-1.5">Viraj Jadhao</text>
+<text x="64" y="228" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="23" fill="#1c1917">I build AI systems that <tspan fill="#1d4ed8" font-weight="600">show their evidence</tspan>.</text>
+<text class="rot r0" x="64" y="286" font-family="ui-monospace, 'Cascadia Code', SFMono-Regular, Consolas, Menlo, monospace" font-size="17"><tspan fill="#1d4ed8">$ currently</tspan><tspan fill="#57534e"> → </tspan><tspan fill="#1c1917">R&amp;D intern @ SAS, until Jun 2027</tspan></text><text class="rot r1" x="64" y="286" font-family="ui-monospace, 'Cascadia Code', SFMono-Regular, Consolas, Menlo, monospace" font-size="17"><tspan fill="#1d4ed8">$ building</tspan><tspan fill="#57534e"> → </tspan><tspan fill="#1c1917">AI that shows its receipts</tspan></text><text class="rot r2" x="64" y="286" font-family="ui-monospace, 'Cascadia Code', SFMono-Regular, Consolas, Menlo, monospace" font-size="17"><tspan fill="#1d4ed8">$ speaking</tspan><tspan fill="#57534e"> → </tspan><tspan fill="#1c1917">Python · Java · TypeScript · Rust</tspan></text><text class="rot r3" x="64" y="286" font-family="ui-monospace, 'Cascadia Code', SFMono-Regular, Consolas, Menlo, monospace" font-size="17"><tspan fill="#1d4ed8">$ looking for</tspan><tspan fill="#57534e"> → </tspan><tspan fill="#1c1917">full-time SWE / ML roles, mid-2027</tspan></text>
+<rect x="64" y="318" width="287" height="24" rx="12.0" fill="#0f766e" fill-opacity="0.12"/><text x="75" y="334.0" font-family="ui-monospace, 'Cascadia Code', SFMono-Regular, Consolas, Menlo, monospace" font-size="11" letter-spacing="1.2" fill="#0f766e" font-weight="600">OPEN TO FULL-TIME ROLES · MID-2027</text>
+<line x1="790" y1="95" x2="930" y2="190" stroke="#e7e5e4" stroke-width="2"/><line class="flow f0" x1="790" y1="95" x2="930" y2="190" stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 14"/><circle cx="790" cy="95" r="7" fill="#6d28d9"><animate attributeName="r" values="6;8;6" dur="3s" begin="0.0s" repeatCount="indefinite"/></circle><text x="774" y="100" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', SFMono-Regular, Consolas, Menlo, monospace" font-size="13" fill="#57534e">source</text><line x1="1075" y1="92" x2="930" y2="190" stroke="#e7e5e4" stroke-width="2"/><line class="flow f1" x1="1075" y1="92" x2="930" y2="190" stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 14"/><circle cx="1075" cy="92" r="7" fill="#6d28d9"><animate attributeName="r" values="6;8;6" dur="3s" begin="0.7s" repeatCount="indefinite"/></circle><text x="1091" y="97" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', SFMono-Regular, Consolas, Menlo, monospace" font-size="13" fill="#57534e">quote</text><line x1="1080" y1="290" x2="930" y2="190" stroke="#e7e5e4" stroke-width="2"/><line class="flow f2" x1="1080" y1="290" x2="930" y2="190" stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 14"/><circle cx="1080" cy="290" r="7" fill="#6d28d9"><animate attributeName="r" values="6;8;6" dur="3s" begin="1.4s" repeatCount="indefinite"/></circle><text x="1096" y="295" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', SFMono-Regular, Consolas, Menlo, monospace" font-size="13" fill="#57534e">review</text><line x1="785" y1="292" x2="930" y2="190" stroke="#e7e5e4" stroke-width="2"/><line class="flow f3" x1="785" y1="292" x2="930" y2="190" stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 14"/><circle cx="785" cy="292" r="7" fill="#6d28d9"><animate attributeName="r" values="6;8;6" dur="3s" begin="2.0999999999999996s" repeatCount="indefinite"/></circle><text x="769" y="297" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', SFMono-Regular, Consolas, Menlo, monospace" font-size="13" fill="#57534e">audit log</text><circle cx="930" cy="190" r="46" fill="#1d4ed8" fill-opacity="0.15"><animate attributeName="r" values="40;62;40" dur="3s" repeatCount="indefinite"/><animate attributeName="fill-opacity" values="0.22;0;0.22" dur="3s" repeatCount="indefinite"/></circle><circle cx="930" cy="190" r="38" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/><text x="930" y="188" text-anchor="middle" font-family="ui-monospace, 'Cascadia Code', SFMono-Regular, Consolas, Menlo, monospace" font-size="13" fill="#1c1917">claim</text><text x="930" y="206" text-anchor="middle" font-family="ui-monospace, 'Cascadia Code', SFMono-Regular, Consolas, Menlo, monospace" font-size="11" fill="#0f766e">verified</text><g transform="translate(960 158)"><circle r="13" fill="#0f766e"/><path d="M-6 0 l4 4 l8 -9" stroke="#ffffff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="150" viewBox="0 0 1200 150" fill="none" role="img">
+<style>
+    .w1 { animation: w 14s linear infinite; } .w2 { animation: w 20s linear infinite reverse; } .w3 { animation: w 26s linear infinite; }
+    @keyframes w { to { transform: translateX(-300px); } }
+    
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }</style>
+
+<defs><clipPath id="c"><rect width="1200" height="150" rx="24"/></clipPath></defs>
+<g clip-path="url(#c)">
+  <path class="w1" d="M0 90 q 75.0 -18 150.0 0 t 150.0 0 q 75.0 -18 150.0 0 t 150.0 0 q 75.0 -18 150.0 0 t 150.0 0 q 75.0 -18 150.0 0 t 150.0 0 q 75.0 -18 150.0 0 t 150.0 0 q 75.0 -18 150.0 0 t 150.0 0 q 75.0 -18 150.0 0 t 150.0 0 q 75.0 -18 150.0 0 t 150.0 0 q 75.0 -18 150.0 0 t 150.0 0 V150 H0 Z" fill="#60a5fa" fill-opacity=".14"/>
+  <path class="w2" d="M0 104 q 75.0 -14 150.0 0 t 150.0 0 q 75.0 -14 150.0 0 t 150.0 0 q 75.0 -14 150.0 0 t 150.0 0 q 75.0 -14 150.0 0 t 150.0 0 q 75.0 -14 150.0 0 t 150.0 0 q 75.0 -14 150.0 0 t 150.0 0 q 75.0 -14 150.0 0 t 150.0 0 q 75.0 -14 150.0 0 t 150.0 0 q 75.0 -14 150.0 0 t 150.0 0 V150 H0 Z" fill="#a78bfa" fill-opacity=".14"/>
+  <path class="w3" d="M0 118 q 75.0 -10 150.0 0 t 150.0 0 q 75.0 -10 150.0 0 t 150.0 0 q 75.0 -10 150.0 0 t 150.0 0 q 75.0 -10 150.0 0 t 150.0 0 q 75.0 -10 150.0 0 t 150.0 0 q 75.0 -10 150.0 0 t 150.0 0 q 75.0 -10 150.0 0 t 150.0 0 q 75.0 -10 150.0 0 t 150.0 0 q 75.0 -10 150.0 0 t 150.0 0 V150 H0 Z" fill="#2dd4bf" fill-opacity=".16"/>
+</g>
+<text x="600.0" y="54" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="26" fill="#e6edf3">If it can't show its evidence, it doesn't ship.</text>
+<text x="600.0" y="84" text-anchor="middle" font-family="ui-monospace, 'Cascadia Code', SFMono-Regular, Consolas, Menlo, monospace" font-size="13" fill="#9198a1">thanks for scrolling this far · viraj281105.github.io</text>
+
+</svg>
