@@ -9,9 +9,11 @@
     .rot { opacity: 0; animation: rot 16s infinite; }
     .r1 { animation-delay: 4s; } .r2 { animation-delay: 8s; } .r3 { animation-delay: 12s; }
     @keyframes rot { 0% { opacity: 0; } 3%, 22% { opacity: 1; } 25%, 100% { opacity: 0; } }
-    .flow { animation: flow 1.6s linear infinite; }
-    .f1 { animation-delay: .4s; } .f2 { animation-delay: .8s; } .f3 { animation-delay: 1.2s; }
-    @keyframes flow { to { stroke-dashoffset: -40; } }
+    
+.flow { animation: flow 1.6s linear infinite; }
+.f1 { animation-delay: .4s; } .f2 { animation-delay: .8s; } .f3 { animation-delay: 1.2s; }
+@keyframes flow { to { stroke-dashoffset: -40; } }
+
     .dot { animation: blink 2s ease-in-out infinite; }
     @keyframes blink { 50% { opacity: .25; } }
     

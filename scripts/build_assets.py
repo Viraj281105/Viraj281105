@@ -4,6 +4,7 @@ Every graphic is written twice, assets/<name>-light.svg and assets/<name>-dark.s
 so the README can pick one per GitHub theme with <picture>.
 
     python scripts/build_assets.py
+    python scripts/build_assets.py --site <website>/img   # light illustrations for the website
 
 SVGs shown through <img> cannot load web fonts or run scripts, so everything uses
 system fonts and CSS / SMIL animation only.
@@ -61,23 +62,16 @@ def pill(x, y, text, color, size=11, mono=True, tracking=1.2, pad=11, fill_opaci
 
 # --------------------------------------------------------------------------- hero
 
-def hero(theme):
-    t = THEMES[theme]
-    W, H = 1200, 380
-    blue, violet, teal = acc("blue", theme), acc("violet", theme), acc("teal", theme)
-    lines = [
-        ("currently", "R&D intern @ SAS, until Jun 2027"),
-        ("building", "AI that shows its receipts"),
-        ("speaking", "Python · Java · TypeScript · Rust"),
-        ("looking for", "full-time SWE / ML roles, mid-2027"),
-    ]
-    rot = []
-    for i, (k, v) in enumerate(lines):
-        rot.append(f'<text class="rot r{i}" x="64" y="286" font-family="{MONO}" font-size="17">'
-                   f'<tspan fill="{blue}">$ {e(k)}</tspan><tspan fill="{t["muted"]}"> → </tspan>'
-                   f'<tspan fill="{t["ink"]}">{e(v)}</tspan></text>')
+GRAPH_STYLE = """
+.flow { animation: flow 1.6s linear infinite; }
+.f1 { animation-delay: .4s; } .f2 { animation-delay: .8s; } .f3 { animation-delay: 1.2s; }
+@keyframes flow { to { stroke-dashoffset: -40; } }
+"""
 
-    # evidence graph on the right
+
+def evidence_graph(t, theme):
+    """Claim node fed by four evidence nodes; used by the hero and the website."""
+    blue, violet, teal = acc("blue", theme), acc("violet", theme), acc("teal", theme)
     cx, cy = 930, 190
     nodes = [("source", 790, 95), ("quote", 1075, 92), ("review", 1080, 290), ("audit log", 785, 292)]
     graph = []
@@ -100,6 +94,27 @@ def hero(theme):
     graph.append(f'<g transform="translate({cx + 30} {cy - 32})"><circle r="13" fill="{teal}"/>'
                  f'<path d="M-6 0 l4 4 l8 -9" stroke="{t["card"]}" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>')
 
+    return "".join(graph)
+
+
+def hero(theme):
+    t = THEMES[theme]
+    W, H = 1200, 380
+    blue, violet, teal = acc("blue", theme), acc("violet", theme), acc("teal", theme)
+    lines = [
+        ("currently", "R&D intern @ SAS, until Jun 2027"),
+        ("building", "AI that shows its receipts"),
+        ("speaking", "Python · Java · TypeScript · Rust"),
+        ("looking for", "full-time SWE / ML roles, mid-2027"),
+    ]
+    rot = []
+    for i, (k, v) in enumerate(lines):
+        rot.append(f'<text class="rot r{i}" x="64" y="286" font-family="{MONO}" font-size="17">'
+                   f'<tspan fill="{blue}">$ {e(k)}</tspan><tspan fill="{t["muted"]}"> → </tspan>'
+                   f'<tspan fill="{t["ink"]}">{e(v)}</tspan></text>')
+
+    graph = [evidence_graph(t, theme)]
+
     status, _ = pill(64, 318, "OPEN TO FULL-TIME ROLES · MID-2027", teal, size=11)
     style = f"""
     .b1 {{ animation: drift1 18s ease-in-out infinite alternate; }}
@@ -111,9 +126,7 @@ def hero(theme):
     .rot {{ opacity: 0; animation: rot 16s infinite; }}
     .r1 {{ animation-delay: 4s; }} .r2 {{ animation-delay: 8s; }} .r3 {{ animation-delay: 12s; }}
     @keyframes rot {{ 0% {{ opacity: 0; }} 3%, 22% {{ opacity: 1; }} 25%, 100% {{ opacity: 0; }} }}
-    .flow {{ animation: flow 1.6s linear infinite; }}
-    .f1 {{ animation-delay: .4s; }} .f2 {{ animation-delay: .8s; }} .f3 {{ animation-delay: 1.2s; }}
-    @keyframes flow {{ to {{ stroke-dashoffset: -40; }} }}
+    {GRAPH_STYLE}
     .dot {{ animation: blink 2s ease-in-out infinite; }}
     @keyframes blink {{ 50% {{ opacity: .25; }} }}
     """
@@ -472,7 +485,32 @@ def footer(theme):
     return svg(W, H, body, style)
 
 
+def site_exports(outdir):
+    """Light-theme illustrations without text blocks, for viraj281105.github.io."""
+    outdir = Path(outdir)
+    outdir.mkdir(parents=True, exist_ok=True)
+    t = THEMES["light"]
+
+    def view(x, y, w, h, body, style):
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x} {y} {w} {h}" fill="none" aria-hidden="true">'
+                f'<style>{style}\n@media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} }}</style>'
+                f'{body}</svg>\n')
+    files = {
+        "graph": view(690, 50, 470, 290, evidence_graph(t, "light"), GRAPH_STYLE),
+        "urbanflow": view(0, 0, 500, 250, illo_urbanflow(t, acc("amber", "light"), "light"), CARD_STYLE),
+    }
+    for p in PROJECTS:
+        files[p["slug"]] = view(-6, -6, 212, 240, p["illo"](t, acc(p["accent"], "light"), "light"), CARD_STYLE)
+    for name, content in files.items():
+        (outdir / f"{name}.svg").write_text(content, encoding="utf-8")
+    print("wrote", len(files), "site illustrations to", outdir)
+
+
 def main():
+    import sys
+    if len(sys.argv) > 2 and sys.argv[1] == "--site":
+        site_exports(sys.argv[2])
+        return
     OUT.mkdir(exist_ok=True)
     for theme in THEMES:
         files = {"hero": hero(theme), "now": now(theme), "stack": stack(theme), "footer": footer(theme),
